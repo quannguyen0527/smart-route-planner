@@ -1,12 +1,11 @@
-from graph import Graph
-from route_finder import dijkstra
+from trie import Trie
 
-g = Graph()
-g.add_road("Home", "Mall", 5, 2)
-g.add_road("Mall", "Hospital", 4, 1)
-g.add_road("Home", "School", 7, 3)
-g.add_road("School", "Hospital", 2, 2)
+places = ["Home", "Hospital", "Mall", "School", "Park"]
 
-cost, path = dijkstra(g, "Home", "Hospital")
-print("Fastest path:", path)
-print("Total cost:", cost)
+trie = Trie()
+for place in places:
+    trie.insert(place)
+
+print("Search 'Ho':", trie.search_prefix("Ho"))
+print("Search 'S':", trie.search_prefix("S"))
+print("Search 'Pa':", trie.search_prefix("Pa"))
